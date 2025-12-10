@@ -1,0 +1,26 @@
+# Add this to Extended OpenAI Conversation in Home Assistant
+# Settings -> Devices & Services -> Extended OpenAI Conversation -> Configure -> Functions
+# Replace YOUR_SERVER_IP with your actual server IP address
+
+- spec:
+    name: search_web
+    description: >-
+      Search the internet for real-time information (prices, news, sports, stocks).
+      Return ONLY the exact text from this tool. Do not add notes, disclaimers, or explanations.
+    parameters:
+      type: object
+      properties:
+        query:
+          type: string
+          description: The search query to find information
+      required:
+        - query
+  function:
+    type: rest
+    method: POST
+    resource: 'http://YOUR_SERVER_IP:8765/search'
+    headers:
+      Content-Type: application/json
+    timeout: 60
+    payload_template: '{{ {"query": query} | to_json }}'
+    value_template: '{{ value_json.message }}'
